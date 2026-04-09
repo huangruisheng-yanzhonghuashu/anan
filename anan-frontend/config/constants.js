@@ -65,19 +65,33 @@ module.exports = {
     EMERGENCY_TIP: '请保持冷静，等待守护者回应',
   },
 
-  // 颜色主题
+  // 颜色主题 - Cal.com 灰度风格
   COLORS: {
-    PRIMARY: '#4A90D9',
-    SUCCESS: '#67C23A',
-    WARNING: '#E6A23C',
-    DANGER: '#F56C6C',
-    INFO: '#909399',
-    TEXT_PRIMARY: '#303133',
-    TEXT_SECONDARY: '#606266',
-    TEXT_HINT: '#C0C4CC',
+    // 主色板 - 纯灰度
+    CHARCOAL: '#242424',      // 主文字、按钮
+    MIDNIGHT: '#111111',      // 深黑强调
+    MID_GRAY: '#898989',      // 次要文字
+    WHITE: '#FFFFFF',         // 背景
+    LIGHT_GRAY: '#F5F5F5',    // 浅灰背景
+    LINK_BLUE: '#0099FF',     // 链接
+    
+    // 语义化状态色 - 保留但降低饱和度
+    SAFE: '#22C55E',
+    TIRED: '#F59E0B',
+    DANGER: '#EF4444',
+    
+    // 兼容旧代码
+    PRIMARY: '#242424',
+    SUCCESS: '#22C55E',
+    WARNING: '#F59E0B',
+    DANGER: '#EF4444',
+    INFO: '#898989',
+    TEXT_PRIMARY: '#242424',
+    TEXT_SECONDARY: '#898989',
+    TEXT_HINT: '#898989',
     BG_WHITE: '#FFFFFF',
-    BG_LIGHT: '#F5F7FA',
-    BORDER: '#DCDFE6',
+    BG_LIGHT: '#F5F5F5',
+    BORDER: 'rgba(34, 42, 53, 0.08)',
   },
 
   // 页面路径

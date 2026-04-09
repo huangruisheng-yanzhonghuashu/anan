@@ -1,49 +1,53 @@
-/* pages/calendar/calendar.wxss */
+/* pages/calendar/calendar.wxss - Cal.com 风格 */
 
 .container {
-  padding: 30rpx;
+  padding: 32rpx;
   padding-bottom: 120rpx;
+  background-color: var(--cal-white);
 }
 
 /* 月份导航 */
 .calendar-header {
-  margin-bottom: 30rpx;
+  margin-bottom: 32rpx;
 }
 
 .month-nav {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: var(--anan-bg-white);
+  background: var(--cal-white);
   border-radius: 16rpx;
-  padding: 20rpx 30rpx;
+  padding: 24rpx 32rpx;
+  box-shadow: var(--shadow-card);
 }
 
 .nav-btn {
   font-size: 48rpx;
-  color: var(--anan-primary);
+  color: var(--cal-charcoal);
   padding: 0 20rpx;
 }
 
 .month-title {
-  font-size: 34rpx;
-  font-weight: bold;
-  color: var(--anan-text-primary);
+  font-size: 36rpx;
+  font-weight: 600;
+  color: var(--cal-charcoal);
 }
 
 /* 星期标题 */
 .weekday-header {
   display: flex;
-  background: var(--anan-bg-white);
+  background: var(--cal-white);
   border-radius: 16rpx 16rpx 0 0;
   padding: 20rpx 0;
+  box-shadow: 0 1rpx 0 rgba(34, 42, 53, 0.08);
 }
 
 .weekday-item {
   flex: 1;
   text-align: center;
   font-size: 26rpx;
-  color: var(--anan-text-hint);
+  color: var(--cal-mid-gray);
+  font-weight: 500;
 }
 
 .weekday-item:first-child,
@@ -55,10 +59,11 @@
 .calendar-grid {
   display: flex;
   flex-wrap: wrap;
-  background: var(--anan-bg-white);
+  background: var(--cal-white);
   border-radius: 0 0 16rpx 16rpx;
   padding: 10rpx 0 20rpx;
-  margin-bottom: 30rpx;
+  margin-bottom: 32rpx;
+  box-shadow: var(--shadow-card);
 }
 
 .calendar-day {
@@ -80,15 +85,16 @@
 
 .day-number text {
   font-size: 28rpx;
-  color: var(--anan-text-primary);
+  color: var(--cal-charcoal);
+  font-weight: 500;
 }
 
 .calendar-day.today .day-number {
-  background: var(--anan-primary);
+  background: var(--cal-charcoal);
 }
 
 .calendar-day.today .day-number text {
-  color: #FFFFFF;
+  color: var(--cal-white);
 }
 
 .calendar-day.has-status .day-number.status-safe {
