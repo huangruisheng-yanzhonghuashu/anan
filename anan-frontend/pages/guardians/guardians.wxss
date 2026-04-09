@@ -1,0 +1,427 @@
+/* pages/guardians/guardians.wxss */
+
+.container {
+  padding-bottom: 120rpx;
+}
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: var(--anan-bg-white);
+  padding: 0 30rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  position: relative;
+  font-size: 28rpx;
+  color: var(--anan-text-hint);
+}
+
+.tab-item.active {
+  color: var(--anan-primary);
+  font-weight: bold;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: var(--anan-primary);
+  border-radius: 3rpx;
+}
+
+/* VIP提示 */
+.vip-tip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border: 2rpx solid #FFD54F;
+}
+
+.tip-content {
+  display: flex;
+  align-items: center;
+  flex: 1;
+}
+
+.tip-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.tip-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.tip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #E6A23C;
+}
+
+.tip-desc {
+  font-size: 22rpx;
+  color: #996600;
+  margin-top: 4rpx;
+}
+
+.tip-btn {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  color: #FFFFFF;
+  font-size: 24rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 20rpx;
+  border: none;
+  white-space: nowrap;
+}
+
+/* 内容区 */
+.content {
+  padding: 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.section-hint {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 80rpx 50rpx;
+  background: var(--anan-bg-white);
+  border-radius: 16rpx;
+  margin-bottom: 30rpx;
+}
+
+.empty-icon {
+  font-size: 100rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+.empty-state text {
+  display: block;
+  color: var(--anan-text-hint);
+  font-size: 28rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx !important;
+  margin-top: 12rpx;
+}
+
+/* 守护者列表 */
+.guardian-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.guardian-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx !important;
+}
+
+.guardian-info {
+  display: flex;
+  align-items: center;
+}
+
+.guardian-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--anan-primary) 0%, #6BA3E0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.guardian-avatar text {
+  font-size: 32rpx;
+  color: #FFFFFF;
+  font-weight: bold;
+}
+
+.guardian-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+.guardian-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+.guardian-phone {
+  font-size: 26rpx;
+  color: var(--anan-text-hint);
+  margin-top: 6rpx;
+}
+
+.guardian-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-btn {
+  font-size: 26rpx;
+  color: var(--anan-primary);
+  padding: 8rpx 16rpx;
+  background: rgba(74, 144, 217, 0.1);
+  border-radius: 8rpx;
+}
+
+.action-btn.delete {
+  color: var(--anan-danger);
+  background: rgba(245, 108, 108, 0.1);
+}
+
+/* 添加按钮 */
+.btn-add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  background: var(--anan-bg-white);
+  border: 2rpx dashed var(--anan-primary);
+  border-radius: 16rpx;
+  padding: 30rpx;
+  color: var(--anan-primary);
+  font-size: 28rpx;
+}
+
+.btn-add .add-icon {
+  font-size: 40rpx;
+  margin-right: 10rpx;
+}
+
+/* 预警选项 */
+.reminder-options {
+  display: flex;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.reminder-option {
+  flex: 1;
+  background: var(--anan-bg-white);
+  border-radius: 16rpx;
+  padding: 40rpx;
+  text-align: center;
+  position: relative;
+  border: 4rpx solid transparent;
+}
+
+.reminder-option.selected {
+  border-color: var(--anan-primary);
+  background: rgba(74, 144, 217, 0.05);
+}
+
+.option-value {
+  font-size: 60rpx;
+  font-weight: bold;
+  color: var(--anan-primary);
+  display: block;
+}
+
+.option-label {
+  font-size: 26rpx;
+  color: var(--anan-text-hint);
+  display: block;
+  margin-top: 8rpx;
+}
+
+.option-check {
+  position: absolute;
+  top: -12rpx;
+  right: -12rpx;
+  width: 48rpx;
+  height: 48rpx;
+  background: var(--anan-primary);
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.reminder-desc {
+  background: var(--anan-bg-light);
+  padding: 24rpx !important;
+}
+
+.desc-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.desc-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.desc-icon {
+  font-size: 28rpx;
+  margin-right: 12rpx;
+}
+
+.desc-item text {
+  font-size: 26rpx;
+  color: var(--anan-text-secondary);
+}
+
+/* 备忘 */
+.memo-card {
+  margin-bottom: 30rpx;
+}
+
+.memo-input {
+  width: 100%;
+  min-height: 200rpx;
+  font-size: 28rpx;
+  color: var(--anan-text-primary);
+  line-height: 1.6;
+}
+
+.memo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16rpx;
+}
+
+.memo-hint {
+  font-size: 22rpx;
+  color: var(--anan-text-hint);
+}
+
+.memo-count {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}
+
+.btn-save {
+  background: var(--anan-primary);
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+}
+
+/* 弹窗 */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 85%;
+  background: var(--anan-bg-white);
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.close-btn {
+  font-size: 48rpx;
+  color: var(--anan-text-hint);
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: var(--anan-text-secondary);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.form-input {
+  width: 100%;
+  background: var(--anan-bg-light);
+  border-radius: 12rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+}
+
+.form-checkbox {
+  margin-bottom: 30rpx;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: flex-start;
+}
+
+.checkbox-text {
+  font-size: 24rpx;
+  color: var(--anan-text-secondary);
+  margin-left: 12rpx;
+  flex: 1;
+}
+
+.btn-submit {
+  width: 100%;
+  background: var(--anan-primary);
+  color: #FFFFFF;
+  border-radius: 50rpx;
+  padding: 24rpx;
+  font-size: 32rpx;
+}

@@ -1,0 +1,89 @@
+/* pages/privacy/privacy.wxss */
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 120rpx;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.header-title {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+  display: block;
+  margin-bottom: 12rpx;
+}
+
+.header-date {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}
+
+.intro {
+  background: linear-gradient(135deg, rgba(74, 144, 217, 0.05) 0%, rgba(74, 144, 217, 0.1) 100%);
+  border-left: 6rpx solid var(--anan-primary);
+  margin-bottom: 30rpx;
+}
+
+.intro-text {
+  font-size: 26rpx;
+  color: var(--anan-text-secondary);
+  line-height: 1.8;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.intro-text:last-child {
+  margin-bottom: 0;
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.section {
+  padding: 24rpx !important;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-number {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--anan-primary);
+  margin-right: 8rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+.section-content {
+  font-size: 26rpx;
+  color: var(--anan-text-secondary);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  display: block;
+}
+
+.footer {
+  margin-top: 40rpx;
+  text-align: center;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}

@@ -1,0 +1,275 @@
+/* pages/history/history.wxss */
+
+.container {
+  padding-bottom: 120rpx;
+}
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: var(--anan-bg-white);
+  padding: 0 30rpx;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 30rpx 0;
+  position: relative;
+  font-size: 28rpx;
+  color: var(--anan-text-hint);
+}
+
+.tab-item.active {
+  color: var(--anan-primary);
+  font-weight: bold;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60rpx;
+  height: 6rpx;
+  background: var(--anan-primary);
+  border-radius: 3rpx;
+}
+
+.badge {
+  position: absolute;
+  top: 20rpx;
+  right: 20rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  background: var(--anan-danger);
+  border-radius: 16rpx;
+  color: #FFFFFF;
+  font-size: 20rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8rpx;
+}
+
+/* 内容区 */
+.record-content {
+  padding: 30rpx;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 120rpx 50rpx;
+}
+
+.empty-icon {
+  font-size: 120rpx;
+  display: block;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}
+
+.empty-state text {
+  display: block;
+  color: var(--anan-text-hint);
+  font-size: 28rpx;
+}
+
+.empty-hint {
+  font-size: 24rpx !important;
+  margin-top: 16rpx;
+}
+
+/* 记录列表 */
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-card {
+  padding: 30rpx !important;
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.record-date-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.date-main {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+.date-time {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+  margin-top: 6rpx;
+}
+
+.record-status {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 24rpx;
+}
+
+.record-status.safe {
+  background: rgba(103, 194, 58, 0.1);
+}
+
+.record-status.tired {
+  background: rgba(230, 162, 60, 0.1);
+}
+
+.record-status.danger {
+  background: rgba(245, 108, 108, 0.1);
+}
+
+.status-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.record-status.safe .status-icon {
+  color: var(--anan-secondary);
+}
+
+.record-status.tired .status-icon {
+  color: var(--anan-warning);
+}
+
+.record-status.danger .status-icon {
+  color: var(--anan-danger);
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: var(--anan-text-primary);
+}
+
+.record-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.action-btn {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+  padding: 8rpx 16rpx;
+  background: var(--anan-bg-light);
+  border-radius: 8rpx;
+}
+
+.action-btn.delete {
+  color: var(--anan-danger);
+}
+
+/* 紧急求助卡片 */
+.emergency-card {
+  border-left: 6rpx solid var(--anan-danger);
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%);
+}
+
+.emergency-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.emergency-icon {
+  font-size: 48rpx;
+  margin-right: 16rpx;
+}
+
+.emergency-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.emergency-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--anan-danger);
+}
+
+.emergency-time {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+  margin-top: 4rpx;
+}
+
+.emergency-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: var(--anan-text-hint);
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: var(--anan-text-primary);
+}
+
+.detail-value.sent {
+  color: var(--anan-secondary);
+}
+
+.detail-value.pending {
+  color: var(--anan-warning);
+}
+
+/* 操作按钮 */
+.action-bar {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 40rpx;
+  padding: 20rpx 0;
+}
+
+.action-bar button {
+  flex: 1;
+  font-size: 28rpx;
+  padding: 20rpx;
+  border-radius: 12rpx;
+}
+
+.action-bar .secondary {
+  background: var(--anan-bg-light);
+  color: var(--anan-text-primary);
+}
+
+.action-bar .danger {
+  background: rgba(245, 108, 108, 0.1);
+  color: var(--anan-danger);
+}
+
+/* 加载更多 */
+.load-more {
+  text-align: center;
+  padding: 30rpx;
+  color: var(--anan-primary);
+  font-size: 26rpx;
+}

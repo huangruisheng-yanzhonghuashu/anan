@@ -1,0 +1,30 @@
+<!--pages/privacy/privacy.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="header-title">隐私政策</text>
+    <text class="header-date">更新日期：2024年1月1日</text>
+  </view>
+
+  <view class="intro card">
+    <text class="intro-text">
+      我们非常重视您的个人信息和隐私保护。本政策阐述了安安如何收集、使用、存储和保护您的个人信息。
+    </text>
+    <text class="intro-text">
+      请您在使用我们的服务前，仔细阅读并了解本隐私政策。如您不同意本政策的任何内容，请停止使用我们的服务。
+    </text>
+  </view>
+
+  <view class="sections">
+    <view wx:for="{{sections}}" wx:key="index" class="section card">
+      <view class="section-header">
+        <text class="section-number">{{index + 1}}.</text>
+        <text class="section-title">{{item.title}}</text>
+      </view>
+      <text class="section-content">{{item.content}}</text>
+    </view>
+  </view>
+
+  <view class="footer">
+    <text class="footer-text">继续使用安安服务即表示您同意本隐私政策</text>
+  </view>
+</view>

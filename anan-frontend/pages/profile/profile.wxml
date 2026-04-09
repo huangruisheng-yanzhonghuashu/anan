@@ -1,0 +1,82 @@
+<!--pages/profile/profile.wxml-->
+<view class="container">
+  <!-- 用户信息卡片 -->
+  <view class="user-card card">
+    <view wx:if="{{!userInfo}}" class="user-not-login" bindtap="onLogin">
+      <view class="avatar-placeholder">
+        <text>登录</text>
+      </view>
+      <view class="login-hint">
+        <text class="login-text">点击登录安安</text>
+        <text class="login-desc">获取个性化守护服务</text>
+      </view>
+    </view>
+
+    <view wx:else class="user-info">
+      <view class="avatar">
+        <image wx:if="{{userInfo.avatarUrl}}" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+        <text wx:else class="avatar-text">{{userInfo.nickName ? userInfo.nickName[0] : '安'}}</text>
+      </view>
+      <view class="user-detail">
+        <text class="nickname">{{userInfo.nickName || '安安用户'}}</text>
+        <view wx:if="{{isVip}}" class="vip-badge">
+          <text class="vip-icon">🌟</text>
+          <text class="vip-text">守护安安</text>
+        </view>
+        <view wx:else class="vip-badge not-vip">
+          <text class="vip-text">免费版</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计数据 -->
+  <view class="stats-card card">
+    <view class="stat-item">
+      <text class="stat-value">{{stats.totalDays}}</text>
+      <text class="stat-label">总报到</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value safe">{{stats.safeDays}}</text>
+      <text class="stat-label">平安天数</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-value">{{stats.consecutiveDays}}</text>
+      <text class="stat-label">连续报到</text>
+    </view>
+  </view>
+
+  <!-- 菜单列表 -->
+  <view class="menu-card card">
+    <view
+      wx:for="{{menuItems}}"
+      wx:key="id"
+      class="menu-item"
+      bindtap="handleMenuClick"
+      data-id="{{item.id}}"
+    >
+      <view class="menu-icon">{{item.icon}}</view>
+      <view class="menu-content">
+        <text class="menu-title">{{item.title}}</text>
+        <text class="menu-subtitle">{{item.subTitle}}</text>
+      </view>
+      <view class="menu-right">
+        <text wx:if="{{item.badge}}" class="menu-badge">{{item.badge}}</text>
+        <text class="menu-arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 版本信息 -->
+  <view class="version-info">
+    <text>安安 v1.0.0</text>
+    <text class="copyright">© 2024 安安 - 你的平安伙伴</text>
+  </view>
+
+  <!-- 退出登录按钮 -->
+  <view wx:if="{{userInfo}}" class="logout-section">
+    <button class="btn-logout" bindtap="onLogout">退出登录</button>
+  </view>
+</view>

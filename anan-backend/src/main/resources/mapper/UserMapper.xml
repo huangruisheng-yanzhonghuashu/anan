@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.aa.mapper.UserMapper">
+
+    <resultMap id="BaseResultMap" type="com.aa.entity.User">
+        <id column="id" property="id"/>
+        <result column="openid" property="openid"/>
+        <result column="unionid" property="unionid"/>
+        <result column="nickname" property="nickname"/>
+        <result column="avatar_url" property="avatarUrl"/>
+        <result column="phone" property="phone"/>
+        <result column="is_vip" property="isVip"/>
+        <result column="vip_expire_time" property="vipExpireTime"/>
+        <result column="reminder_hours" property="reminderHours"/>
+        <result column="memo" property="memo"/>
+        <result column="last_check_in_time" property="lastCheckInTime"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, openid, unionid, nickname, avatar_url, phone, is_vip, vip_expire_time,
+        reminder_hours, memo, last_check_in_time, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectByOpenid" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE openid = #{openid}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE status = 1
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="selectByIds" resultMap="BaseResultMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM user
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (
+            openid, unionid, nickname, avatar_url, phone, is_vip, vip_expire_time,
+            reminder_hours, memo, last_check_in_time, status, create_time, update_time
+        ) VALUES (
+            #{openid}, #{unionid}, #{nickname}, #{avatarUrl}, #{phone}, #{isVip}, #{vipExpireTime},
+            #{reminderHours}, #{memo}, #{lastCheckInTime}, #{status}, NOW(), NOW()
+        )
+    </insert>
+
+    <update id="update">
+        UPDATE user
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatarUrl != null">avatar_url = #{avatarUrl},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="isVip != null">is_vip = #{isVip},</if>
+            <if test="vipExpireTime != null">vip_expire_time = #{vipExpireTime},</if>
+            <if test="reminderHours != null">reminder_hours = #{reminderHours},</if>
+            <if test="memo != null">memo = #{memo},</if>
+            <if test="lastCheckInTime != null">last_check_in_time = #{lastCheckInTime},</if>
+            <if test="status != null">status = #{status},</if>
+            update_time = NOW()
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        UPDATE user SET status = 0, update_time = NOW() WHERE id = #{id}
+    </delete>
+
+</mapper>

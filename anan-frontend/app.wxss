@@ -1,0 +1,196 @@
+/* 全局样式 - 安安主题色 */
+page {
+  --anan-primary: #4A90D9;
+  --anan-secondary: #67C23A;
+  --anan-warning: #E6A23C;
+  --anan-danger: #F56C6C;
+  --anan-text-primary: #333333;
+  --anan-text-secondary: #666666;
+  --anan-text-hint: #999999;
+  --anan-bg-light: #F5F7FA;
+  --anan-bg-white: #FFFFFF;
+  --anan-shadow: 0 2px 12px rgba(74, 144, 217, 0.15);
+
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  font-size: 28rpx;
+  color: #333333;
+  background-color: #F5F7FA;
+  line-height: 1.6;
+}
+
+/* 容器样式 */
+.container {
+  min-height: 100vh;
+  padding: 30rpx;
+  box-sizing: border-box;
+}
+
+/* 卡片样式 */
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 24rpx;
+  box-shadow: var(--anan-shadow);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background: linear-gradient(135deg, #4A90D9 0%, #6BA3E0 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.3);
+}
+
+.btn-primary::after {
+  border: none;
+}
+
+.btn-secondary {
+  background: #FFFFFF;
+  color: #4A90D9;
+  border: 2rpx solid #4A90D9;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, #F56C6C 0%, #F78989 100%);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 50rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  box-shadow: 0 4rpx 16rpx rgba(245, 108, 108, 0.3);
+}
+
+/* 文字样式 */
+.text-primary {
+  color: #4A90D9;
+}
+
+.text-success {
+  color: #67C23A;
+}
+
+.text-warning {
+  color: #E6A23C;
+}
+
+.text-danger {
+  color: #F56C6C;
+}
+
+.text-hint {
+  color: #999999;
+  font-size: 24rpx;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: bold;
+}
+
+/* 间距 */
+.mt-10 { margin-top: 10rpx; }
+.mt-20 { margin-top: 20rpx; }
+.mt-30 { margin-top: 30rpx; }
+.mt-40 { margin-top: 40rpx; }
+.mb-10 { margin-bottom: 10rpx; }
+.mb-20 { margin-bottom: 20rpx; }
+.mb-30 { margin-bottom: 30rpx; }
+.mb-40 { margin-bottom: 40rpx; }
+
+/* Flex布局 */
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+/* 安安角色样式 */
+.anan-avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4A90D9 0%, #6BA3E0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 48rpx;
+  box-shadow: 0 4rpx 16rpx rgba(74, 144, 217, 0.3);
+}
+
+/* 状态标签 */
+.status-tag {
+  display: inline-block;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+}
+
+.status-safe {
+  background: rgba(103, 194, 58, 0.1);
+  color: #67C23A;
+}
+
+.status-tired {
+  background: rgba(230, 162, 60, 0.1);
+  color: #E6A23C;
+}
+
+.status-danger {
+  background: rgba(245, 108, 108, 0.1);
+  color: #F56C6C;
+}
+
+/* 输入框样式 */
+.input-field {
+  background: #F5F7FA;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  font-size: 28rpx;
+  border: 2rpx solid transparent;
+}
+
+.input-field:focus {
+  border-color: #4A90D9;
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 100rpx 50rpx;
+  color: #999999;
+}
+
+.empty-state image {
+  width: 200rpx;
+  height: 200rpx;
+  margin-bottom: 30rpx;
+  opacity: 0.5;
+}

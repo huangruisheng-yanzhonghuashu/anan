@@ -1,0 +1,187 @@
+<!--pages/guardians/guardians.wxml-->
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{selectedTab === 'guardians' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="guardians"
+    >
+      <text>守护者</text>
+      <view class="tab-line" wx:if="{{selectedTab === 'guardians'}}"></view>
+    </view>
+    <view
+      class="tab-item {{selectedTab === 'reminder' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="reminder"
+    >
+      <text>预警</text>
+      <view class="tab-line" wx:if="{{selectedTab === 'reminder'}}"></view>
+    </view>
+    <view
+      class="tab-item {{selectedTab === 'memo' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="memo"
+    >
+      <text>备忘</text>
+      <view class="tab-line" wx:if="{{selectedTab === 'memo'}}"></view>
+    </view>
+  </view>
+
+  <!-- VIP提示 -->
+  <view wx:if="{{!isVip}}" class="vip-tip card">
+    <view class="tip-content">
+      <text class="tip-icon">🔒</text>
+      <view class="tip-text">
+        <text class="tip-title">守护者功能已锁定</text>
+        <text class="tip-desc">升级「守护安安」后可设置2位守护者，接收预警与求助通知</text>
+      </view>
+    </view>
+    <button class="tip-btn" bindtap="goToUpgrade">立即开通</button>
+  </view>
+
+  <!-- 守护者管理 -->
+  <view wx:if="{{selectedTab === 'guardians' && isVip}}" class="content">
+    <view class="section-header">
+      <text class="section-title">守护者列表</text>
+      <text class="section-hint">最多添加2位守护者</text>
+    </view>
+
+    <view wx:if="{{guardians.length === 0}}" class="empty-state">
+      <text class="empty-icon">👥</text>
+      <text>暂未设置守护者</text>
+      <text class="empty-hint">守护者会在预警超时或紧急求助时收到短信通知</text>
+    </view>
+
+    <view wx:else class="guardian-list">
+      <view wx:for="{{guardians}}" wx:key="index" class="guardian-card card">
+        <view class="guardian-info">
+          <view class="guardian-avatar">
+            <text>{{item.name ? item.name[0] : '?'}}</text>
+          </view>
+          <view class="guardian-detail">
+            <text class="guardian-name">{{item.name}}</text>
+            <text class="guardian-phone">{{item.phone}}</text>
+          </view>
+        </view>
+        <view class="guardian-actions">
+          <text class="action-btn" bindtap="editGuardian" data-index="{{index}}">编辑</text>
+          <text class="action-btn delete" bindtap="deleteGuardian" data-index="{{index}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <button wx:if="{{guardians.length < 2}}" class="btn-add" bindtap="openAddGuardian">
+      <text class="add-icon">+</text>
+      <text>添加守护者</text>
+    </button>
+  </view>
+
+  <!-- 预警设置 -->
+  <view wx:if="{{selectedTab === 'reminder' && isVip}}" class="content">
+    <view class="section-header">
+      <text class="section-title">静默预警时长</text>
+      <text class="section-hint">超时未报到将自动通知守护者</text>
+    </view>
+
+    <view class="reminder-options">
+      <view
+        wx:for="{{reminderOptions}}"
+        wx:key="hours"
+        class="reminder-option {{reminderSetting.hours === item.hours ? 'selected' : ''}}"
+        bindtap="selectReminder"
+        data-hours="{{item.hours}}"
+      >
+        <text class="option-value">{{item.hours}}</text>
+        <text class="option-label">小时</text>
+        <view class="option-check" wx:if="{{reminderSetting.hours === item.hours}}">✓</view>
+      </view>
+    </view>
+
+    <view class="reminder-desc card">
+      <text class="desc-title">预警说明</text>
+      <view class="desc-item">
+        <text class="desc-icon">⏰</text>
+        <text>预警时间到达前2小时，安安会提醒你报到</text>
+      </view>
+      <view class="desc-item">
+        <text class="desc-icon">📱</text>
+        <text>超过预警时间未报到，将自动通知守护者</text>
+      </view>
+      <view class="desc-item">
+        <text class="desc-icon">✅</text>
+        <text>下次报到后预警重置，重新计算</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备忘设置 -->
+  <view wx:if="{{selectedTab === 'memo' && isVip}}" class="content">
+    <view class="section-header">
+      <text class="section-title">安安的备忘</text>
+      <text class="section-hint">告诉安安一件重要的事</text>
+    </view>
+
+    <view class="memo-card card">
+      <textarea
+        class="memo-input"
+        placeholder="例如：对青霉素过敏、常备药品在卧室抽屉..."
+        value="{{memo}}"
+        bindinput="onMemoInput"
+        maxlength="200"
+      ></textarea>
+      <view class="memo-footer">
+        <text class="memo-hint">此信息仅在一键求助时随位置一同发送给守护者</text>
+        <text class="memo-count">{{memo.length}}/200</text>
+      </view>
+    </view>
+
+    <button class="btn-save" bindtap="saveMemo">保存备忘</button>
+  </view>
+
+  <!-- 添加/编辑守护者弹窗 -->
+  <view wx:if="{{showAddModal}}" class="modal" catchtap="closeModal">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">{{editingGuardian !== null ? '编辑' : '添加'}}守护者</text>
+        <text class="close-btn" bindtap="closeModal">×</text>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">称呼</text>
+        <input
+          class="form-input"
+          type="text"
+          placeholder="例如：妈妈、爸爸"
+          value="{{formData.name}}"
+          data-field="name"
+          bindinput="onFormInput"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">手机号</text>
+        <input
+          class="form-input"
+          type="number"
+          placeholder="守护者手机号"
+          value="{{formData.phone}}"
+          data-field="phone"
+          bindinput="onFormInput"
+          maxlength="11"
+        />
+      </view>
+
+      <view class="form-checkbox">
+        <checkbox-group bindchange="onFormCheckbox">
+          <label class="checkbox-label">
+            <checkbox value="authorized" checked="{{formData.authorized}}" />
+            <text class="checkbox-text">我已获得对方授权，允许安安在需要时发送提醒短信</text>
+          </label>
+        </checkbox-group>
+      </view>
+
+      <button class="btn-submit" bindtap="saveGuardian">保存</button>
+    </view>
+  </view>
+</view>

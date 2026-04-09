@@ -1,0 +1,428 @@
+/* pages/calendar/calendar.wxss */
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 月份导航 */
+.calendar-header {
+  margin-bottom: 30rpx;
+}
+
+.month-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--anan-bg-white);
+  border-radius: 16rpx;
+  padding: 20rpx 30rpx;
+}
+
+.nav-btn {
+  font-size: 48rpx;
+  color: var(--anan-primary);
+  padding: 0 20rpx;
+}
+
+.month-title {
+  font-size: 34rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+/* 星期标题 */
+.weekday-header {
+  display: flex;
+  background: var(--anan-bg-white);
+  border-radius: 16rpx 16rpx 0 0;
+  padding: 20rpx 0;
+}
+
+.weekday-item {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--anan-text-hint);
+}
+
+.weekday-item:first-child,
+.weekday-item:last-child {
+  color: var(--anan-danger);
+}
+
+/* 日历网格 */
+.calendar-grid {
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--anan-bg-white);
+  border-radius: 0 0 16rpx 16rpx;
+  padding: 10rpx 0 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.calendar-day {
+  width: calc(100% / 7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10rpx 0;
+}
+
+.day-number {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.day-number text {
+  font-size: 28rpx;
+  color: var(--anan-text-primary);
+}
+
+.calendar-day.today .day-number {
+  background: var(--anan-primary);
+}
+
+.calendar-day.today .day-number text {
+  color: #FFFFFF;
+}
+
+.calendar-day.has-status .day-number.status-safe {
+  background: var(--anan-secondary);
+}
+
+.calendar-day.has-status .day-number.status-tired {
+  background: var(--anan-warning);
+}
+
+.calendar-day.has-status .day-number.status-danger {
+  background: var(--anan-danger);
+}
+
+.calendar-day.has-status .day-number text {
+  color: #FFFFFF;
+}
+
+.calendar-day.prev-month .day-number text,
+.calendar-day.next-month .day-number text {
+  color: var(--anan-text-hint);
+}
+
+.day-indicator {
+  height: 12rpx;
+  margin-top: 4rpx;
+}
+
+.status-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--anan-secondary);
+}
+
+.status-dot.tired {
+  background: var(--anan-warning);
+}
+
+.status-dot.danger {
+  background: var(--anan-danger);
+}
+
+/* 统计信息 */
+.statistics {
+  margin-bottom: 20rpx;
+}
+
+.stat-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.stat-grid {
+  display: flex;
+  justify-content: space-around;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 20rpx;
+}
+
+.stat-value {
+  font-size: 40rpx;
+  font-weight: bold;
+  color: var(--anan-primary);
+  display: block;
+}
+
+.stat-item.safe .stat-value {
+  color: var(--anan-secondary);
+}
+
+.stat-item.tired .stat-value {
+  color: var(--anan-warning);
+}
+
+.stat-item.danger .stat-value {
+  color: var(--anan-danger);
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+  display: block;
+  margin-top: 8rpx;
+}
+
+/* 图例 */
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 40rpx;
+  margin-bottom: 30rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+}
+
+.legend-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  margin-right: 8rpx;
+}
+
+.legend-dot.safe {
+  background: var(--anan-secondary);
+}
+
+.legend-dot.tired {
+  background: var(--anan-warning);
+}
+
+.legend-dot.danger {
+  background: var(--anan-danger);
+}
+
+.legend-item text {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}
+
+/* 记录列表 */
+.records-section {
+  margin-top: 20rpx;
+}
+
+.section-title {
+  font-size: 30rpx;
+  font-weight: bold;
+  margin-bottom: 20rpx;
+  padding-left: 10rpx;
+  border-left: 6rpx solid var(--anan-primary);
+}
+
+.record-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.record-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24rpx !important;
+}
+
+.record-date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date-day {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: var(--anan-primary);
+}
+
+.date-month {
+  font-size: 22rpx;
+  color: var(--anan-text-hint);
+}
+
+.record-status {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  margin-bottom: 8rpx;
+}
+
+.status-badge.safe {
+  background: rgba(103, 194, 58, 0.1);
+}
+
+.status-badge.tired {
+  background: rgba(230, 162, 60, 0.1);
+}
+
+.status-badge.danger {
+  background: rgba(245, 108, 108, 0.1);
+}
+
+.status-badge .status-icon {
+  font-size: 24rpx;
+  margin-right: 8rpx;
+}
+
+.status-badge.safe .status-icon {
+  color: var(--anan-secondary);
+}
+
+.status-badge.tired .status-icon {
+  color: var(--anan-warning);
+}
+
+.status-badge.danger .status-icon {
+  color: var(--anan-danger);
+}
+
+.status-text {
+  font-size: 26rpx;
+  color: var(--anan-text-primary);
+}
+
+.record-time {
+  font-size: 22rpx;
+  color: var(--anan-text-hint);
+}
+
+/* 空状态 */
+.empty-state {
+  text-align: center;
+  padding: 60rpx 30rpx;
+  color: var(--anan-text-hint);
+}
+
+.empty-icon {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 20rpx;
+  opacity: 0.5;
+}
+
+/* 详情弹窗 */
+.detail-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.detail-content {
+  width: 80%;
+  background: var(--anan-bg-white);
+  border-radius: 24rpx;
+  padding: 30rpx;
+}
+
+.detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.detail-date {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+.close-btn {
+  font-size: 48rpx;
+  color: var(--anan-text-hint);
+}
+
+.detail-status {
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.big-status {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20rpx;
+}
+
+.big-status.safe {
+  background: var(--anan-secondary);
+}
+
+.big-status.tired {
+  background: var(--anan-warning);
+}
+
+.big-status.danger {
+  background: var(--anan-danger);
+}
+
+.big-status .status-icon {
+  font-size: 60rpx;
+  color: #FFFFFF;
+}
+
+.status-label {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: var(--anan-text-primary);
+}
+
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10rpx;
+}
+
+.detail-info text {
+  font-size: 26rpx;
+  color: var(--anan-text-secondary);
+}
+
+.no-record {
+  text-align: center;
+  padding: 40rpx 0;
+}
+
+.no-record .empty-icon {
+  font-size: 60rpx;
+  opacity: 0.5;
+  margin-bottom: 16rpx;
+}

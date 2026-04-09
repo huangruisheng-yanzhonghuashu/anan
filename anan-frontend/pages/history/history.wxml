@@ -1,0 +1,93 @@
+<!--pages/history/history.wxml-->
+<view class="container">
+  <!-- Tab切换 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{selectedTab === 'checkin' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="checkin"
+    >
+      <text>平安记录</text>
+      <view class="tab-line" wx:if="{{selectedTab === 'checkin'}}"></view>
+    </view>
+    <view
+      class="tab-item {{selectedTab === 'emergency' ? 'active' : ''}}"
+      bindtap="switchTab"
+      data-tab="emergency"
+    >
+      <text>求助记录</text>
+      <view class="tab-line" wx:if="{{selectedTab === 'emergency'}}"></view>
+      <view class="badge" wx:if="{{emergencyRecords.length > 0}}">{{emergencyRecords.length}}</view>
+    </view>
+  </view>
+
+  <!-- 平安记录 -->
+  <view wx:if="{{selectedTab === 'checkin'}}" class="record-content">
+    <view wx:if="{{records.length === 0}}" class="empty-state">
+      <text class="empty-icon">📋</text>
+      <text>暂无平安记录</text>
+      <text class="empty-hint">开始你的第一次平安报到吧</text>
+    </view>
+
+    <view wx:else class="record-list">
+      <view wx:for="{{records}}" wx:key="id" class="record-card card">
+        <view class="record-header">
+          <view class="record-date-block">
+            <text class="date-main">{{formatDate(item.date)}}</text>
+            <text class="date-time">{{item.time}}</text>
+          </view>
+          <view class="record-status {{item.status}}">
+            <text class="status-icon">{{getStatusIcon(item.status)}}</text>
+            <text class="status-text">{{getStatusText(item.status)}}</text>
+          </view>
+        </view>
+        <view class="record-actions">
+          <text class="action-btn delete" bindtap="deleteRecord" data-id="{{item.id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{hasMore && records.length > 0}}" class="load-more" bindtap="loadMore">
+      <text>加载更多</text>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view wx:if="{{records.length > 0}}" class="action-bar">
+      <button class="action-btn secondary" bindtap="exportRecords">导出记录</button>
+      <button class="action-btn danger" bindtap="clearAllRecords">清空记录</button>
+    </view>
+  </view>
+
+  <!-- 求助记录 -->
+  <view wx:if="{{selectedTab === 'emergency'}}" class="record-content">
+    <view wx:if="{{emergencyRecords.length === 0}}" class="empty-state">
+      <text class="empty-icon">🆘</text>
+      <text>暂无求助记录</text>
+      <text class="empty-hint">希望你永远不需要这个功能</text>
+    </view>
+
+    <view wx:else class="record-list">
+      <view wx:for="{{emergencyRecords}}" wx:key="id" class="record-card emergency-card card">
+        <view class="emergency-header">
+          <view class="emergency-icon">🆘</view>
+          <view class="emergency-info">
+            <text class="emergency-title">紧急求助</text>
+            <text class="emergency-time">{{item.time}}</text>
+          </view>
+        </view>
+        <view class="emergency-detail">
+          <view class="detail-item">
+            <text class="detail-label">位置</text>
+            <text class="detail-value">{{item.location || '未知位置'}}</text>
+          </view>
+          <view class="detail-item">
+            <text class="detail-label">守护者通知</text>
+            <text class="detail-value {{item.notified ? 'sent' : 'pending'}}">
+              {{item.notified ? '✓ 已发送' : '发送中...'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,143 @@
+<!--pages/calendar/calendar.wxml-->
+<view class="container">
+  <!-- 月份切换 -->
+  <view class="calendar-header">
+    <view class="month-nav">
+      <text class="nav-btn" bindtap="prevMonth">‹</text>
+      <text class="month-title">{{currentYear}}年{{currentMonth}}月</text>
+      <text class="nav-btn" bindtap="nextMonth">›</text>
+    </view>
+  </view>
+
+  <!-- 星期标题 -->
+  <view class="weekday-header">
+    <text wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="index" class="weekday-item">{{item}}</text>
+  </view>
+
+  <!-- 日历主体 -->
+  <view class="calendar-grid">
+    <view
+      wx:for="{{calendarDays}}"
+      wx:key="index"
+      class="calendar-day {{item.isPrevMonth ? 'prev-month' : ''}} {{item.isNextMonth ? 'next-month' : ''}} {{item.isToday ? 'today' : ''}} {{item.status ? 'has-status' : ''}}"
+      bindtap="selectDay"
+      data-index="{{index}}"
+    >
+      <view class="day-number {{item.status ? 'status-' + item.status : ''}}">
+        <text>{{item.day}}</text>
+      </view>
+      <view class="day-indicator" wx:if="{{item.status}}">
+        <text class="status-dot {{item.status}}"></text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计信息 -->
+  <view class="statistics card">
+    <text class="stat-title">{{currentMonth}}月平安统计</text>
+    <view class="stat-grid">
+      <view class="stat-item">
+        <text class="stat-value">{{statistics.total}}</text>
+        <text class="stat-label">总报到</text>
+      </view>
+      <view class="stat-item safe">
+        <text class="stat-value">{{statistics.safe}}</text>
+        <text class="stat-label">平安</text>
+      </view>
+      <view class="stat-item tired">
+        <text class="stat-value">{{statistics.tired}}</text>
+        <text class="stat-label">疲惫</text>
+      </view>
+      <view class="stat-item danger">
+        <text class="stat-value">{{statistics.danger}}</text>
+        <text class="stat-label">求助</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 图例 -->
+  <view class="legend">
+    <view class="legend-item">
+      <view class="legend-dot safe"></view>
+      <text>平安</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot tired"></view>
+      <text>疲惫</text>
+    </view>
+    <view class="legend-item">
+      <view class="legend-dot danger"></view>
+      <text>求助</text>
+    </view>
+  </view>
+
+  <!-- 本月记录列表 -->
+  <view class="records-section">
+    <text class="section-title">本月记录</text>
+
+    <view wx:if="{{monthRecords.length === 0}}" class="empty-state">
+      <text class="empty-icon">📅</text>
+      <text>本月暂无记录</text>
+    </view>
+
+    <view wx:else class="record-list">
+      <view
+        wx:for="{{monthRecords}}"
+        wx:key="id"
+        class="record-item card"
+        bindtap="selectDay"
+        data-index="{{index}}"
+      >
+        <view class="record-date">
+          <text class="date-day">{{item.date.split('-')[2]}}</text>
+          <text class="date-month">{{item.date.split('-')[1]}}月</text>
+        </view>
+        <view class="record-status">
+          <view class="status-badge {{item.status}}">
+            <text class="status-icon">
+              {{item.status === 'safe' ? '✓' : item.status === 'tired' ? '~' : '!'}}
+            </text>
+            <text class="status-text">
+              {{item.status === 'safe' ? '平安' : item.status === 'tired' ? '疲惫' : '求助'}}
+            </text>
+          </view>
+          <text class="record-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 日期详情弹窗 -->
+  <view wx:if="{{selectedDay}}" class="detail-modal" catchtap="closeDetail">
+    <view class="detail-content" catchtap="">
+      <view class="detail-header">
+        <text class="detail-date">{{selectedDay.date}}</text>
+        <text class="close-btn" bindtap="closeDetail">×</text>
+      </view>
+
+      <block wx:if="{{selectedDay.status}}">
+        <view class="detail-status">
+          <view class="big-status {{selectedDay.status}}">
+            <text class="status-icon">
+              {{selectedDay.status === 'safe' ? '✓' : selectedDay.status === 'tired' ? '~' : '!'}}
+            </text>
+          </view>
+          <text class="status-label">
+            {{selectedDay.status === 'safe' ? '平安' : selectedDay.status === 'tired' ? '疲惫' : '求助'}}
+          </text>
+        </view>
+        <view class="detail-info">
+          <text>报到时间：{{selectedDay.time}}</text>
+          <text>报到人：{{selectedDay.nickname || '用户'}}</text>
+        </view>
+      </block>
+
+      <block wx:else>
+        <view class="no-record">
+          <text class="empty-icon">📭</text>
+          <text>当日未报到</text>
+        </view>
+      </block>
+    </view>
+  </view>
+</view>

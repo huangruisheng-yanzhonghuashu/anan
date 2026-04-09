@@ -1,0 +1,371 @@
+/* pages/index/index.wxss */
+
+.container {
+  padding: 30rpx;
+  padding-bottom: 120rpx;
+}
+
+/* 欢迎区域 */
+.welcome-section {
+  background: linear-gradient(135deg, var(--anan-primary) 0%, #6BA3E0 100%);
+  border-radius: 24rpx;
+  padding: 40rpx 30rpx;
+  margin-bottom: 30rpx;
+  color: #FFFFFF;
+}
+
+.anan-intro {
+  display: flex;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.anan-avatar-large {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+}
+
+.anan-face {
+  font-size: 50rpx;
+}
+
+.welcome-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.greeting {
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.welcome-sub {
+  font-size: 26rpx;
+  opacity: 0.9;
+  margin-top: 8rpx;
+}
+
+.today-status {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.status-label {
+  display: flex;
+  align-items: center;
+  font-size: 28rpx;
+}
+
+.label-icon {
+  margin-right: 10rpx;
+  font-size: 32rpx;
+}
+
+.status-value {
+  display: flex;
+  align-items: center;
+}
+
+.status-tag {
+  padding: 8rpx 16rpx;
+  border-radius: 20rpx;
+  font-size: 24rpx;
+  margin-right: 10rpx;
+}
+
+.status-safe {
+  background: var(--anan-secondary);
+  color: #FFFFFF;
+}
+
+.status-tired {
+  background: var(--anan-warning);
+  color: #FFFFFF;
+}
+
+.check-time {
+  font-size: 24rpx;
+  opacity: 0.8;
+  margin-right: 10rpx;
+}
+
+.no-status {
+  font-size: 26rpx;
+  opacity: 0.8;
+}
+
+.arrow {
+  font-size: 32rpx;
+  opacity: 0.8;
+}
+
+/* 登录卡片 */
+.login-card {
+  background: linear-gradient(135deg, #FFF5E6 0%, #FFECD2 100%);
+  border: 2rpx solid #FFD9A0;
+}
+
+.login-content {
+  text-align: center;
+}
+
+.login-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #E6A23C;
+  display: block;
+  margin-bottom: 16rpx;
+}
+
+.login-desc {
+  font-size: 26rpx;
+  color: #996600;
+  display: block;
+  margin-bottom: 30rpx;
+}
+
+/* 签到区域 */
+.checkin-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  margin-bottom: 24rpx;
+  padding-left: 10rpx;
+  border-left: 6rpx solid var(--anan-primary);
+}
+
+.checkin-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.checkin-btn {
+  background: var(--anan-bg-white);
+  border-radius: 20rpx;
+  padding: 30rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: var(--anan-shadow);
+  transition: transform 0.2s;
+}
+
+.checkin-btn:active {
+  transform: scale(0.98);
+}
+
+.checkin-btn.safe {
+  border-left: 6rpx solid var(--anan-secondary);
+}
+
+.checkin-btn.tired {
+  border-left: 6rpx solid var(--anan-warning);
+}
+
+.checkin-btn.danger {
+  border-left: 6rpx solid var(--anan-danger);
+  background: linear-gradient(135deg, #FFF5F5 0%, #FFE5E5 100%);
+}
+
+.btn-icon {
+  font-size: 60rpx;
+  margin-bottom: 16rpx;
+}
+
+.btn-text {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: var(--anan-text-primary);
+  margin-bottom: 8rpx;
+}
+
+.btn-desc {
+  font-size: 24rpx;
+  color: var(--anan-text-hint);
+}
+
+/* 日历区域 */
+.calendar-section {
+  margin-bottom: 30rpx;
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24rpx;
+}
+
+.calendar-title {
+  font-size: 30rpx;
+  font-weight: bold;
+}
+
+.calendar-more {
+  font-size: 26rpx;
+  color: var(--anan-primary);
+}
+
+.week-calendar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.day-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.weekday {
+  font-size: 22rpx;
+  color: var(--anan-text-hint);
+  margin-bottom: 12rpx;
+}
+
+.day-circle {
+  width: 70rpx;
+  height: 70rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--anan-bg-light);
+  margin-bottom: 8rpx;
+}
+
+.day-circle text {
+  font-size: 28rpx;
+  color: var(--anan-text-primary);
+}
+
+.day-item.today .day-circle {
+  background: var(--anan-primary);
+  color: #FFFFFF;
+}
+
+.day-item.today .day-circle text {
+  color: #FFFFFF;
+}
+
+.day-status-icon {
+  font-size: 20rpx;
+  height: 24rpx;
+}
+
+.day-item.has-status .day-circle.status-safe {
+  background: var(--anan-secondary);
+}
+
+.day-item.has-status .day-circle.status-tired {
+  background: var(--anan-warning);
+}
+
+.day-item.has-status .day-circle.status-danger {
+  background: var(--anan-danger);
+}
+
+.day-item.has-status .day-circle.status-safe text,
+.day-item.has-status .day-circle.status-tired text,
+.day-item.has-status .day-circle.status-danger text {
+  color: #FFFFFF;
+}
+
+.day-item.has-status .day-status-icon {
+  color: var(--anan-secondary);
+}
+
+/* 快捷入口 */
+.quick-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 30rpx;
+}
+
+.action-item {
+  flex: 1;
+  background: var(--anan-bg-white);
+  border-radius: 16rpx;
+  padding: 30rpx 20rpx;
+  text-align: center;
+  margin: 0 10rpx;
+  box-shadow: var(--anan-shadow);
+}
+
+.action-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-icon.emergency {
+  color: var(--anan-danger);
+}
+
+.action-item text {
+  display: block;
+  font-size: 26rpx;
+  color: var(--anan-text-primary);
+  margin-bottom: 6rpx;
+}
+
+.action-hint {
+  font-size: 22rpx !important;
+  color: var(--anan-text-hint) !important;
+}
+
+/* VIP横幅 */
+.vip-banner {
+  background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30rpx;
+}
+
+.vip-content {
+  display: flex;
+  align-items: center;
+}
+
+.vip-icon {
+  font-size: 40rpx;
+  margin-right: 16rpx;
+}
+
+.vip-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.vip-title {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #FFFFFF;
+}
+
+.vip-desc {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.vip-arrow {
+  font-size: 36rpx;
+  color: #FFFFFF;
+}

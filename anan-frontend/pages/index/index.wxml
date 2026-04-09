@@ -1,0 +1,135 @@
+<!--pages/index/index.wxml-->
+<view class="container">
+  <!-- 顶部欢迎区域 -->
+  <view class="welcome-section">
+    <view class="anan-intro">
+      <view class="anan-avatar-large">
+        <text class="anan-face">😊</text>
+      </view>
+      <view class="welcome-text">
+        <text class="greeting">{{greeting}}{{isLoggedIn ? '，' + (userInfo.nickName || '朋友') : '，朋友'}}</text>
+        <text class="welcome-sub">我是安安，你的平安伙伴</text>
+      </view>
+    </view>
+
+    <!-- 今日状态 -->
+    <view class="today-status" bindtap="goToCalendar">
+      <view class="status-label">
+        <text class="label-icon">📅</text>
+        <text>今日平安状态</text>
+      </view>
+      <view class="status-value">
+        <block wx:if="{{todayStatus}}">
+          <text class="status-tag {{todayStatus.status === 'safe' ? 'status-safe' : todayStatus.status === 'tired' ? 'status-tired' : ''}}">
+            {{todayStatus.status === 'safe' ? '平安' : todayStatus.status === 'tired' ? '疲惫' : '求助'}}
+          </text>
+          <text class="check-time">{{todayStatus.time}}</text>
+        </block>
+        <block wx:else>
+          <text class="no-status">尚未报到</text>
+        </block>
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 未登录提示 -->
+  <block wx:if="{{!isLoggedIn}}">
+    <view class="login-card card">
+      <view class="login-content">
+        <text class="login-title">登录安安</text>
+        <text class="login-desc">登录后可以记录平安状态，设置守护者接收通知</text>
+        <button class="btn-primary" bindtap="handleLogin">微信一键登录</button>
+      </view>
+    </view>
+  </block>
+
+  <!-- 平安签到区域 -->
+  <view class="checkin-section">
+    <view class="section-title">
+      <text>每日平安互动</text>
+    </view>
+
+    <view class="checkin-buttons">
+      <!-- 按钮1: 平安 -->
+      <view class="checkin-btn safe" bindtap="handleCheckIn" data-status="safe">
+        <view class="btn-icon">👍</view>
+        <text class="btn-text">安安，我很好！</text>
+        <text class="btn-desc">记录为"平安"</text>
+      </view>
+
+      <!-- 按钮2: 疲惫 -->
+      <view class="checkin-btn tired" bindtap="handleCheckIn" data-status="tired">
+        <view class="btn-icon">😔</view>
+        <text class="btn-text">安安，今天有点累</text>
+        <text class="btn-desc">记录为"疲惫"</text>
+      </view>
+
+      <!-- 按钮3: 求助 -->
+      <view class="checkin-btn danger" bindtap="handleCheckIn" data-status="danger">
+        <view class="btn-icon">🆘</view>
+        <text class="btn-text">安安，我需要帮助！</text>
+        <text class="btn-desc">触发紧急流程</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最近7天日历 -->
+  <view class="calendar-section card">
+    <view class="calendar-header">
+      <text class="calendar-title">最近7天</text>
+      <text class="calendar-more" bindtap="goToCalendar">查看全部 ›</text>
+    </view>
+
+    <view class="week-calendar">
+      <view
+        wx:for="{{last7Days}}"
+        wx:key="date"
+        class="day-item {{item.isToday ? 'today' : ''}} {{item.status ? 'has-status' : ''}}"
+      >
+        <text class="weekday">{{item.weekday}}</text>
+        <view class="day-circle {{item.status ? 'status-' + item.status : ''}}">
+          <text>{{item.day}}</text>
+        </view>
+        <view class="day-status-icon">
+          <block wx:if="{{item.status === 'safe'}}">✓</block>
+          <block wx:elif="{{item.status === 'tired'}}">~</block>
+          <block wx:elif="{{item.status === 'danger'}}">!</block>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷入口 -->
+  <view class="quick-actions">
+    <view class="action-item" bindtap="goToGuardians">
+      <view class="action-icon">👥</view>
+      <text>守护设置</text>
+      <text class="action-hint">{{isVip ? '已开通' : '未开通'}}</text>
+    </view>
+
+    <view class="action-item" bindtap="goToEmergency">
+      <view class="action-icon emergency">🆘</view>
+      <text>紧急求助</text>
+      <text class="action-hint">一键呼叫</text>
+    </view>
+
+    <view class="action-item" bindtap="goToCalendar">
+      <view class="action-icon">📊</view>
+      <text>平安日历</text>
+      <text class="action-hint">查看详情</text>
+    </view>
+  </view>
+
+  <!-- VIP提示条 -->
+  <view wx:if="{{!isVip}}" class="vip-banner" bindtap="goToGuardians">
+    <view class="vip-content">
+      <text class="vip-icon">🌟</text>
+      <view class="vip-text">
+        <text class="vip-title">升级守护安安</text>
+        <text class="vip-desc">解锁短信预警、守护者通知、紧急求助</text>
+      </view>
+    </view>
+    <text class="vip-arrow">›</text>
+  </view>
+</view>

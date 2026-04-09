@@ -1,0 +1,101 @@
+<!--pages/upgrade/upgrade.wxml-->
+<view class="container">
+  <!-- 已开通状态 -->
+  <view wx:if="{{isVip}}" class="vip-status card">
+    <view class="vip-header">
+      <view class="vip-badge">
+        <text class="vip-icon">🌟</text>
+        <text class="vip-name">守护安安</text>
+      </view>
+      <view class="vip-status-tag">
+        <text>已开通</text>
+      </view>
+    </view>
+    <view class="vip-expire">
+      <text class="expire-label">有效期至</text>
+      <text class="expire-date">{{vipExpireDate}}</text>
+    </view>
+  </view>
+
+  <!-- 产品介绍 -->
+  <view wx:if="{{!isVip}}" class="product-intro">
+    <view class="product-icon">
+      <text>🌟</text>
+    </view>
+    <text class="product-name">守护安安</text>
+    <text class="product-slogan">让守护时刻在线</text>
+  </view>
+
+  <!-- 功能列表 -->
+  <view class="features-section">
+    <text class="section-title">{{isVip ? '已解锁功能' : '会员专属功能'}}</text>
+
+    <view class="features-grid">
+      <view
+        wx:for="{{features}}"
+        wx:key="index"
+        class="feature-item {{isVip ? 'unlocked' : ''}}"
+      >
+        <view class="feature-icon">
+          <text>{{item.icon}}</text>
+          <view wx:if="{{!isVip}}" class="feature-lock">
+            <text>🔒</text>
+          </view>
+        </view>
+        <text class="feature-title">{{item.title}}</text>
+        <text class="feature-desc">{{item.desc}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 免费版限制 -->
+  <view wx:if="{{!isVip}}" class="free-limits card">
+    <text class="limit-title">免费版限制</text>
+    <view class="limit-item">
+      <text class="limit-icon">✗</text>
+      <text>无法联系外界（无短信功能）</text>
+    </view>
+    <view class="limit-item">
+      <text class="limit-icon">✗</text>
+      <text>无法设置守护者</text>
+    </view>
+    <view class="limit-item">
+      <text class="limit-icon">✗</text>
+      <text>无法使用预警功能</text>
+    </view>
+  </view>
+
+  <!-- 价格区域 -->
+  <view wx:if="{{!isVip}}" class="price-section">
+    <view class="price-tag">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{price}}</text>
+      <text class="price-unit">{{priceDesc}}</text>
+    </view>
+
+    <view class="price-note">
+      <text>• 一次开通，有效期1年</text>
+      <text>• 覆盖短信成本，持续服务</text>
+    </view>
+  </view>
+
+  <!-- 按钮区域 -->
+  <view class="action-section">
+    <button wx:if="{{!isVip}}" class="btn-upgrade" bindtap="handleUpgrade">
+      <text class="btn-icon">🌟</text>
+      <text>立即开通 ¥{{price}}/年</text>
+    </button>
+
+    <button wx:else class="btn-manage" bindtap="goToGuardians">
+      <text>管理守护设置</text>
+    </button>
+
+    <text class="check-benefits" bindtap="checkVipBenefits">查看会员权益详情</text>
+  </view>
+
+  <!-- 底部说明 -->
+  <view class="footer-note">
+    <text>开通即表示同意</text>
+    <text class="link" bindtap="goToPrivacy">《隐私政策》</text>
+  </view>
+</view>
